@@ -2,7 +2,7 @@ This article is a tutorial that guides you how to create a HyperLedger Fabric v1
 
 We will go through the process of setting up the Hyperledger Fabric prerequisites and later on we define and start Hyperledger Fabric blockchain network between three organizations.
 
-Our network scenario described below is based on the “First-network” Hyperledger Fabric tutorial published under official Hyperledger Fabric documentation.
+Our network scenario described below is based on the “First-network” Hyperledger Fabric tutorial and samples published under official Hyperledger Fabric documentation (http://hyperledger-fabric.readthedocs.io/en/latest/build_network.html).
 
 > :bulb: **Note:** This article is not intended to be an example of how to create a production business network.
 
