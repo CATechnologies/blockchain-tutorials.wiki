@@ -146,7 +146,7 @@ export PATH=$PATH:<your_nodejs_path_e.g._/opt/ibm/node>/bin:/usr/local/docker:/u
 ```
 
 # Retrieve Artifacts from Hyperledger Fabric Repositories
-In the previous chapter we have installed and configured all dependencies required by Hyperledger Fabric. Before we will begin to setup our Hyperledger Fabric blockchain network, we need to connect Hyperledger Fabric Repositories and retrieve artifacts from there.
+In the previous chapter we have installed and configured all dependencies required by Hyperledger Fabric. Before we will begin to setup our Hyperledger Fabric blockchain network, we need to connect to Hyperledger Fabric Repositories and retrieve artifacts from there.
 
 > :bulb: **Note:** The command examples in this tutorial were ran on Red Hat Enterprise Linux Server 7.2.
 
@@ -179,7 +179,7 @@ export PATH=$PATH:opt/ibm/node/bin:/usr/local/docker:/usr/local/go/bin:<path_to_
 ```
 e.g.
 ```
-export PATH=$PATH:/opt/ibm/node/bin:/usr/local/docker: /usr/local/go/bin:/data/fabric/fabric-samples/bin
+export PATH=$PATH:/opt/ibm/node/bin:/usr/local/docker:/usr/local/go/bin:/data/fabric/fabric-samples/bin
 ```
 
 For the purpose of this tutorial we are going to use `basic-network` directory. You can use any directory of your choice.
@@ -194,7 +194,7 @@ This tutorial describes creating a business network and deploying chaincode usin
 
 At the end of this tutorial, you will have constructed a running instance of Hyperledger Fabric business network, as well as deployed, instantiated, and executed chaincode. In addition, our network will have TLS enabled.
 
-The tutorial describing the context of fictional acme.com company and its three organizations: Org1, Org2 and Org2.
+The tutorial describes the context of fictional "acme.com" company and its three organizations: Org1, Org2 and Org2.
 
 For our tutorial we will make use of the Fabric deployment model based on Docker containers. Our network will run on Docker containers running on our target localhost.
 
@@ -271,10 +271,14 @@ The anchor peer transactions specify each Org’s Anchor Peer on this channel.
 To customize this, you can copy the existing `fabric-samples/first-network/configtx.yaml` file or you can start a fresh copy. We recommend that you start with the existing `configtx.yaml` as it contains a template that requires only minor modifications for our needs.
 
 The `configtx.yaml` file is broken into several sections:
-Profile: Profiles describe the organizational structure of your network.
-Organizations: The details regarding individual organizations.
-Orderer: The details regarding the Orderer parameters.
-Application: Application defaults – not needed for this tutorial.
+
+`Profile:` Profiles describe the organizational structure of your network.
+
+`Organizations:` The details regarding individual organizations.
+
+`Orderer:` The details regarding the Orderer parameters.
+
+`Application:` Application defaults – not needed for this tutorial.
 
 > :bulb: **Note:** This file describes the organizations and not necessarily the peers that exist in an organization. We specify the peers in the `docker-compose.yaml` file.
 
@@ -430,15 +434,15 @@ To start our network we will use `docker-compose` tool. Based on its configurati
 
 `docker-compose` tools is using yaml configuration files where various aspects of the containers and their network connection are defined. You can start with configuration yaml file from scratch or leverage yaml configuration from the "first-network" example.
 
-To start, copy the `docker-compose-cli.yaml` file and `base` directory from the `fabric-samples/first-network` directory to your working directory. Inside you working directory, you may have the following directory structure:
+To start, copy the `docker-compose-cli.yaml` file and `base` directory from the `fabric-samples/first-network` directory to your working directory. Inside your working directory, you should have a directory structure similar to the following:
 
 <a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/11 - fabric directory structure.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/11 - fabric directory structure.png" width="40%" alt="directory structure"/></a>
 
-As you can see, we have three different yaml file: `docker-compose-cli.yaml` and two files in `base` directory: `peer-base.yaml` and `docker-compose-base.yaml`. This is quite convenient setup where various aspects of the configuration are defined in separate files - together they makes the configuration for `docker-compose`. This allows, for example, to change particular attribute related to all peers on the single place rather than in definition of each particular peer.
+As you can see, we have three different yaml files: `docker-compose-cli.yaml` and two files in `base` directory: `peer-base.yaml` and `docker-compose-base.yaml`. This is quite convenient setup where various aspects of the configuration are defined in separate files - together they make the configuration for `docker-compose`. This allows, for example, to change particular attribute related to all peers on the single place rather than in definition of each particular peer.
 
-Let's investigate all of these three files one by one. By `# ---CHANGED---` label we indicate the the line below has been changed in comparison with the original yaml file from "first-network" directory.
+Let's investigate all of these three files one by one. By `# ---CHANGED---` label we indicate that the line below has been changed in comparison with the original yaml file from "first-network" directory.
 
-The `base` directory contains the `peer-base.yaml` file which is extended in the `docker-compose-cli.yaml` file (serves a base configuration file for each peer). 
+The `base` directory contains the `peer-base.yaml` file which is extended by the `docker-compose-cli.yaml` file (serves a base configuration file for each peer). 
 The only required modification to the `peer-base.yaml` file is to change the network id as illustrated by the following example:
 
 ```YAML
@@ -698,7 +702,7 @@ services:
 
 ## Start the Docker Containers
 
-After we have generated the certificates, the genesis block, the channel transaction, and create or modify the appropriate yaml files, we are ready to start our network. Use the following command to start the network.
+After we have generated the certificates, the genesis block, the channel transaction, and created or modified the appropriate yaml files, we are ready to start our network. Use the following command to start the network.
 
 ```
 CHANNEL_NAME=$CHANNEL_NAME docker-compose -f docker-compose-cli.yaml up -d
@@ -727,7 +731,7 @@ Reviewing the logs in depth, observe that the orderer creates a testchainid and 
 
 ## The channel
 
-After the Docker containers start, you can enter the CLI using the following command:
+After the Docker containers start, you can enter the CLI container using the following command:
 
 ```
 docker exec -it cli bash
@@ -737,7 +741,7 @@ docker exec -it cli bash
 
 After you enter the CLI container, you can interact with the other peers by prefixing our peer commands with the appropriate environment variables. Usually, this means pointing to the certificates for that peer. You don`t need to do that when interacting with peer0 of Org1 which is set as the default one in CLI container.
 
-Here is the list of environment variables that needs to be used as the prefix for peer commands when interacting with peer0 of Org2 and Org3 respectively.
+Here is the list of environment variables that need to be used as the prefix for peer commands when interacting with peer0 of Org2 and Org3 respectively.
 
 ```
 CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org2.acme.com/users/Admin@org2.acme.com/msp
@@ -763,7 +767,7 @@ peer channel create -o orderer.acme.com:7050 -c $CHANNEL_NAME -f ./channel-artif
 
 <a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/15 - create channel.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/15 - create channel.png" width="100%" alt="Creating channel"/></a>
 
-The `peer channel create` command returns a genesis block which will be used to join the channel. You can check that by running `ls` command to review the file `mychannel.block` has been created.
+The `peer channel create` command returns a genesis block which will be used to join the channel. You can check that by running `ls` command to review that the file `mychannel.block` has been created.
 
 <a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/16 - create channel output.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/16 - create channel output.png" width="85%" alt="review output of peer channel create command"/></a>
 
@@ -779,7 +783,7 @@ Observe in this case, we issued the peer channel join command for peer0 of Org1 
 
 <a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/17 - join channel.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/17 - join channel.png" width="100%" alt="review output of peer channel join command"/></a>
 
-Now, we will make out peers of Org2 and Org3 join the channel as well. Note, the in this case we prefix the command with respective variables for each peer.
+Now, we will make our peers of Org2 and Org3 join the channel as well. Note, the in this case we prefix the command with respective variables for each peer.
 
 ```
 CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org2.acme.com/users/Admin@org2.acme.com/msp CORE_PEER_ADDRESS=peer0.org2.acme.com:7051 CORE_PEER_LOCALMSPID="Org2MSP" CORE_PEER_TLS_ROOTCERT_FILE=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org2.acme.com/peers/peer0.org2.acme.com/tls/ca.crt peer channel join -b mychannel.block
@@ -819,7 +823,7 @@ In the screenshot below, we can see example output of the first command:
 
 ## Install chaincode
 
-Right now, we have running Hyperledger Fabric network fully configured. However, the network does not contain any business logic - from this perspective, we can consider it as "empty" and as of now we have no way how to enter data there. Hyperledger Fabric blockchain applications interact with the ledger through the chaincode and its methods. So as a next step we need to install (deploy) chaincode on each peer.
+Right now, we have fully configured and running Hyperledger Fabric network. However, the network does not contain any business logic - from this perspective, we can consider it as "empty" and as of now we have no way how to enter data there. Hyperledger Fabric blockchain applications interact with the ledger through the chaincode and its methods. So as a next step we need to install (deploy) chaincode on each peer.
 
 > :bulb: **Note:** Throughout this tutorial we are using the sample chaincode methods.
 
@@ -833,7 +837,7 @@ In this case, if the command succeed, you should see a response indicating a sta
 
 <a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/25 - install chaincode.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/25 - install chaincode.png" width="100%" alt="Install chaincode"/></a>
 
-> :bulb: **Note:** Interactions with our Hyperledger Fabric blockchain network are internally multi-step operations. It might take some time to execute the commands.
+> :bulb: **Note:** Interactions with our Hyperledger Fabric blockchain network are internally multi-step operations. It might take some time for commands to finish their execution.
 
 Using the above command we have installed chaincode on peer0 of the Org1 organization. In order to let other peers from other organizations to interact with the ledger as well, we need to install chaincode there as well.
 
@@ -846,7 +850,7 @@ CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypt
 
 ## Instantiate chaincode
 
-After you install the chaincode,  we need to instantiate the chaincode. This will initialize the chaincode on the channel -  the init function of chaincode will be called.
+After we installed the chaincode, we need to instantiate it. This will initialize the chaincode on the channel -  the init function of chaincode will be called.
 
 > :bulb: **Note:** In the Hyperledger Fabric setup the chaincode instantiation creates (for the peer specified) a new docker container that is known as a chaincode container. The chaincode is deployed in this container and accessible from the peer.
 
@@ -862,7 +866,7 @@ This command causes the following actions to occur:
 
 > :bulb: **Note:** The init function (in this case) primes the ledger with the initial values for `a` and `b` (a = 100, b = 200). These can be thought of as our available assets.
 
-* Defines the endorsement policy for our channel. In this example, the `[-P "OR ('Org1MSP.member','Org2MSP.member','Org3MSP.member')"]` statement indicates that one (OR) of the peers (members of organizations) is enough endorse a transaction for it to be valid.
+* Defines the endorsement policy for our channel. In this example, the `[-P "OR ('Org1MSP.member','Org2MSP.member','Org3MSP.member')"]` statement indicates that one (OR) of the peers (members of organizations) is enough to endorse a transaction for it to be valid.
 
 When the command completes, you should see the "exiting..." message for the CLI, as illustrated by the following example (note the initial values specified for `a` and `b` as a parameter of `peer chaincode instantiate` command):
 
@@ -939,10 +943,12 @@ Again, the result meets our expectation - value of `b` is 230:
 At this point, our network is fully operational and this concludes our tutorial.
 
 Here is a summary of the tasks that we completed:
-* We used the cryptogen tool to generate certificates and keys for the local MSP.
-* We used the configtxgen tool to create our channel transaction and genesis block.
-* We configured the docker-compose.yaml files to describe our networks and peers.
-* We used the CLI container to perfrom the following tasks:
+* We installed all dependencies required to run Hyperledger Fabric v1.1 on zLinux.
+* We retrieved Hyperledger Fabric v1.1 artificats and binaries.
+* We used the `cryptogen` tool to generate certificates and keys for the local MSP.
+* We used the `configtxgen` tool to create our channel transaction and genesis block.
+* We configured the `docker-compose.yaml` files to describe our networks and peers.
+* We used the CLI container to perform the following tasks:
   - Create the channel
   - Deploy chaincode
   - Initialize chaincode
@@ -953,9 +959,9 @@ Here is a summary of the tasks that we completed:
 
 Our tutorial describes how to setup simple Hyperledger Fabric blockchain network on zLinux instance. There are advanced topics that might be covered in the future tutorials build on top of this one:
 * Use the fabric ca and fabric ca server to generate the certificates (instead of the cryptogen tool).
-* Setup Hyperledger Fabric blockchain network on physical node across network
-* Chaincode development
-* Build a client application on top of your network using Fabric SDKs 
+* Setup Hyperledger Fabric blockchain network on physical nodes across the network.
+* Describe chaincode development.
+* Build a client application on top of your network using available Fabric SDKs.
 
 # References
 
