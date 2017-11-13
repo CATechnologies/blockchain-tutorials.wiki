@@ -55,7 +55,7 @@ Also, check our [References](https://github.com/CATechnologies/blockchain-tutori
 
 # Setup Your Environment
 
-The following paragraph describes how you set up Hyperledger Fabric dependencies on zLinux systems.
+The following paragraphs describe how to set up Hyperledger Fabric dependencies on zLinux systems.
 
 We recognize five key dependencies and packages required for Hyperledger Fabric to work on zLinux systems. Please note that availability of these dependencies in particular versions required by Hyperledger Fabric may vary between various zLinux distributions.
 
