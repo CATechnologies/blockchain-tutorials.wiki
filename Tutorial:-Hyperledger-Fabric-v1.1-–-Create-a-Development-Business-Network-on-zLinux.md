@@ -51,6 +51,8 @@ Hyperledger Fabric Prerequisities - http://hyperledger-fabric.readthedocs.io/en/
 Hyperledger Fabric Samples - http://hyperledger-fabric.readthedocs.io/en/latest/samples.html  
 Building Your First Network - http://hyperledger-fabric.readthedocs.io/en/latest/build_network.html  
 
+Also, check our [References](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create-a-Development-Business-Network-on-zLinux#references) section with various useful links related to the content of this tutorial.
+
 # Setup Your Environment
 
 The following paragraph describes how you set up Hyperledger Fabric dependencies on zLinux systems.
