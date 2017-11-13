@@ -8,37 +8,37 @@ Our network scenario described below is based on the “First-network” Hyperle
 
 # Contents
 
-* [Recommended Reading](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#recommended-reading)
-* [Setup Your Environment](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#setup-your-environment)
-  * [Utility Packages](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#utility-packages)
-  * [Nodej.js and NPM](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#nodejjs-and-npm)
-  * [Docker](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#docker)
-  * [Docker Compose](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#docker-compose)
-  * [Go language](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#go-language)
-* [Retrieve Artifacts from Hyperledger Fabric Repositories](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#retrieve-artifacts-from-hyperledger-fabric-repositories)
-* [Create Hyperledger Fabric Business Network](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#create-hyperledger-fabric-business-network)
-  * [Generate Peer and Orderer Certificates](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#generate-peer-and-orderer-certificates)
-  * [Create channel.tx and the Genesis Block Using the configtxgen Tool](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#create-channeltx-and-the-genesis-block-using-the-configtxgen-tool)
-    * [Creating/Modifying configtx.yaml](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#creatingmodifying-configtxyaml)
-    * [Executing the configtxgen Tool](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#executing-the-configtxgen-tool)
-* [Start the Hyperledger Fabric blockchain network](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#start-the-hyperledger-fabric-blockchain-network)
-  * [Modifying the docker-compose yaml Files](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#modifying-the-docker-compose-yaml-files)
-  * [Start the Docker Containers](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#start-the-docker-containers)
-  * [The channel](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#the-channel)
-    * [Create the Channel](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#create-channel)
-    * [Join channel](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#join-channel)
-    * [Update anchor peers](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#update-anchor-peers)
-  * [Install chaincode](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#install-chaincode)
-  * [Instantiate chaincode](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#install-chaincode)
-  * [Execute tutorial scenario](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#execute-tutorial-scenario)
-    * [Query for initial state of the ledger](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#query-for-initial-state-of-the-ledger)
-    * [Invoke chaincode](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#invoke-chaincode)
-    * [Query for the new values](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#query-for-the-new-values)
-* [Summary](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#summary)
-* [What is Next?](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#what-is-next)
-* [References](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#references)
-  * [Links](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#links)
-  * [Useful Docker Commands](https://github.com/CATechnologies/blockchain/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#useful-docker-commands)
+* [Recommended Reading](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#recommended-reading)
+* [Setup Your Environment](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#setup-your-environment)
+  * [Utility Packages](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#utility-packages)
+  * [Nodej.js and NPM](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#nodejjs-and-npm)
+  * [Docker](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#docker)
+  * [Docker Compose](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#docker-compose)
+  * [Go language](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#go-language)
+* [Retrieve Artifacts from Hyperledger Fabric Repositories](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#retrieve-artifacts-from-hyperledger-fabric-repositories)
+* [Create Hyperledger Fabric Business Network](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#create-hyperledger-fabric-business-network)
+  * [Generate Peer and Orderer Certificates](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#generate-peer-and-orderer-certificates)
+  * [Create channel.tx and the Genesis Block Using the configtxgen Tool](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#create-channeltx-and-the-genesis-block-using-the-configtxgen-tool)
+    * [Creating/Modifying configtx.yaml](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#creatingmodifying-configtxyaml)
+    * [Executing the configtxgen Tool](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#executing-the-configtxgen-tool)
+* [Start the Hyperledger Fabric blockchain network](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#start-the-hyperledger-fabric-blockchain-network)
+  * [Modifying the docker-compose yaml Files](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#modifying-the-docker-compose-yaml-files)
+  * [Start the Docker Containers](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#start-the-docker-containers)
+  * [The channel](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#the-channel)
+    * [Create the Channel](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#create-channel)
+    * [Join channel](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#join-channel)
+    * [Update anchor peers](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#update-anchor-peers)
+  * [Install chaincode](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#install-chaincode)
+  * [Instantiate chaincode](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#install-chaincode)
+  * [Execute tutorial scenario](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#execute-tutorial-scenario)
+    * [Query for initial state of the ledger](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#query-for-initial-state-of-the-ledger)
+    * [Invoke chaincode](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#invoke-chaincode)
+    * [Query for the new values](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#query-for-the-new-values)
+* [Summary](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#summary)
+* [What is Next?](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#what-is-next)
+* [References](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#references)
+  * [Links](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#links)
+  * [Useful Docker Commands](https://github.com/CATechnologies/blockchain-tutorials/wiki/Tutorial:-Hyperledger-Fabric-v1.1-–-Create--a-Development-Business-Network-on-zLinux#useful-docker-commands)
 
 
 # Recommended Reading
@@ -156,7 +156,7 @@ git clone -b master https://github.com/hyperledger/fabric-samples.git
 cd fabric-samples
 ```
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/1%20-%20git%20fabric.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/1%20-%20git%20fabric.png" width="80%" alt="Clone fabric-samples repository"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/1%20-%20git%20fabric.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/1%20-%20git%20fabric.png" width="80%" alt="Clone fabric-samples repository"/></a>
 
 As a next step, we are going to download and install Hyperledger Fabric binaries specific to your platform. This includes downloading of `cryptogen`, `configtxgen`, `configtxlator` and `peer` tools and placing them into `bin` directory in the directory of your choice. In addition, the script will download Hyperledger Docker images into your local Docker registry.
 
@@ -165,11 +165,11 @@ Execute the following command to download Hyperledger Fabric binaries and Docker
 curl -sSL https://goo.gl/fMh2s3 | bash
 ```
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/2 - curl fabric.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/2 - curl fabric.png" width="75%" alt="Download fabric binaries"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/2 - curl fabric.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/2 - curl fabric.png" width="75%" alt="Download fabric binaries"/></a>
 
 This might take some time, but after the docker pull process completes, you should see the following Docker images:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/3 - list of fabric images.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/3 - list of fabric images.png" width="75%" alt="List of Fabric Docker images"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/3 - list of fabric images.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/3 - list of fabric images.png" width="75%" alt="List of Fabric Docker images"/></a>
 
 For your convenience, you can add the directory with Hyperledger Fabric binaries to your `PATH` environment variable. You can modify the `export PATH` line in your `/etc/profile` (note that the following listing contains additions done in the previous steps):
 ```
@@ -237,15 +237,15 @@ cryptogen generate --config=./crypto-config.yaml
 
 After running of `cryptogen` tool you should see the following output in console:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/4- cryptogen.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/4- cryptogen.png" width="75%" alt="Run cryptogen tool"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/4- cryptogen.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/4- cryptogen.png" width="75%" alt="Run cryptogen tool"/></a>
 
 In addition, the new `crypto-config` directory has been created and contains various certificates and keys for orderer and peers. See the following screenshot that illustrate the content of this directory.
 
 First, let's check content under `ordererOrganizations`:
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/5 - certificates orderer.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/5 - certificates orderer.png" width="75%" alt="crypto-config directory content"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/5 - certificates orderer.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/5 - certificates orderer.png" width="75%" alt="crypto-config directory content"/></a>
 
 In addition, here is the example of the content under `peerOrganizations`:
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/6 - certificates peer.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/6 - certificates peer.png" width="75%" alt="crypto-config directory content"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/6 - certificates peer.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/6 - certificates peer.png" width="75%" alt="crypto-config directory content"/></a>
 
 > :bulb: **Note:** The crypto directories become the local MSP for each of the peers and orderers. This fact becomes clear when we populate the configuration and docker-compose yaml files.
 
@@ -389,7 +389,7 @@ configtxgen -profile ThreeOrgsOrdererGenesis -outputBlock ./channel-artifacts/ge
 
 The output similar to the following will be displayed on console:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/7 - configtxgen - genesis.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/7 - configtxgen - genesis.png" width="100%" alt="generate genesis block"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/7 - configtxgen - genesis.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/7 - configtxgen - genesis.png" width="100%" alt="generate genesis block"/></a>
 
 After we created the orderer genesis block it is a time to create channel configuration transaction.
 
@@ -402,7 +402,7 @@ configtxgen -profile ThreeOrgsChannel -outputCreateChannelTx ./channel-artifacts
 
 The output in your terminal should be similar to this:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/8 - configtxgen - channel.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/8 - configtxgen - channel.png" width="100%" alt="generate channel configuration transaction"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/8 - configtxgen - channel.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/8 - configtxgen - channel.png" width="100%" alt="generate channel configuration transaction"/></a>
 
 The last operation we are going to perform with `configtxgen` is the definition of anchor peers for our organizations. This is especially important if there are more peers belonging to a single organization.
 
@@ -414,11 +414,11 @@ configtxgen -profile ThreeOrgsChannel -outputAnchorPeersUpdate ./channel-artifac
 configtxgen -profile ThreeOrgsChannel -outputAnchorPeersUpdate ./channel-artifacts/Org3MSPanchors.tx -channelID $CHANNEL_NAME -asOrg Org3MSP
 ```
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/9 - configtxgen - peer update.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/9 - configtxgen - peer update.png" width="100%" alt="define anchor peer"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/9 - configtxgen - peer update.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/9 - configtxgen - peer update.png" width="100%" alt="define anchor peer"/></a>
 
 After you execute all `configtxgen` commands, you can find various files in your `channel-artefacts` directory. The following example illustrates the results of the execution of the command:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/10 - configtxgen files.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/10 - configtxgen files.png" width="75%" alt="channel-artefacts directory content"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/10 - configtxgen files.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/10 - configtxgen files.png" width="75%" alt="channel-artefacts directory content"/></a>
 
 # Start the Hyperledger Fabric blockchain network
 
@@ -430,7 +430,7 @@ To start our network we will use `docker-compose` tool. Based on its configurati
 
 To start, copy the `docker-compose-cli.yaml` file and `base` directory from the `fabric-samples/first-network` directory to your working directory. Inside you working directory, you may have the following directory structure:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/11 - fabric directory structure.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/11 - fabric directory structure.png" width="40%" alt="directory structure"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/11 - fabric directory structure.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/11 - fabric directory structure.png" width="40%" alt="directory structure"/></a>
 
 As you can see, we have three different yaml file: `docker-compose-cli.yaml` and two files in `base` directory: `peer-base.yaml` and `docker-compose-base.yaml`. This is quite convenient setup where various aspects of the configuration are defined in separate files - together they makes the configuration for `docker-compose`. This allows, for example, to change particular attribute related to all peers on the single place rather than in definition of each particular peer.
 
@@ -711,7 +711,7 @@ You can use `docker ps` to list the executing containers. In our case, you shoul
 
 After running `docker-compose` and `docker ps` you can expect output similar to the following:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/12 - compose.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/12 - compose.png" width="100%" alt="docker-compose output"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/12 - compose.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/12 - compose.png" width="100%" alt="docker-compose output"/></a>
 
 At any time, you can use the `docker logs <container ID|Name>` to view the logs.
 
@@ -719,7 +719,7 @@ You can stop the containers using the `docker rm -f $(docker ps -aq)` command.
 
 As a verification, you should review the logs of the orderer to verify that it started properly. You should see no errors in the log, and the final message should indicate that it is ready to serve requests:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/13 - orderer log.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/13 - orderer log.png" width="100%" alt="Orderer log"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/13 - orderer log.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/13 - orderer log.png" width="100%" alt="Orderer log"/></a>
 
 Reviewing the logs in depth, observe that the orderer creates a testchainid and installs system chaincode, which serves as the foundation of our network and gives the orderer and peers the capability to serve command line requests.
 
@@ -731,7 +731,7 @@ After the Docker containers start, you can enter the CLI using the following com
 docker exec -it cli bash
 ```
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/14 - docker exec cli.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/14 - docker exec cli.png" width="75%" alt="Accessing CLI container"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/14 - docker exec cli.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/14 - docker exec cli.png" width="75%" alt="Accessing CLI container"/></a>
 
 After you enter the CLI container, you can interact with the other peers by prefixing our peer commands with the appropriate environment variables. Usually, this means pointing to the certificates for that peer. You don`t need to do that when interacting with peer0 of Org1 which is set as the default one in CLI container.
 
@@ -759,11 +759,11 @@ export CHANNEL_NAME=mychannel
 peer channel create -o orderer.acme.com:7050 -c $CHANNEL_NAME -f ./channel-artifacts/channel.tx --tls --cafile /opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/ordererOrganizations/acme.com/orderers/orderer.acme.com/msp/tlscacerts/tlsca.acme.com-cert.pem
 ```
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/15 - create channel.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/15 - create channel.png" width="100%" alt="Creating channel"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/15 - create channel.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/15 - create channel.png" width="100%" alt="Creating channel"/></a>
 
 The `peer channel create` command returns a genesis block which will be used to join the channel. You can check that by running `ls` command to review the file `mychannel.block` has been created.
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/16 - create channel output.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/16 - create channel output.png" width="85%" alt="review output of peer channel create command"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/16 - create channel output.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/16 - create channel output.png" width="85%" alt="review output of peer channel create command"/></a>
 
 ### Join channel
 
@@ -775,7 +775,7 @@ peer channel join -b mychannel.block
 
 Observe in this case, we issued the peer channel join command for peer0 of Org1 (which is the default peer of our CLI container) and specified the mychannel.block, which is the genesis block. There is not much output, but you can see a message that peer joined the channel.
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/17 - join channel.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/17 - join channel.png" width="100%" alt="review output of peer channel join command"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/17 - join channel.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/17 - join channel.png" width="100%" alt="review output of peer channel join command"/></a>
 
 Now, we will make out peers of Org2 and Org3 join the channel as well. Note, the in this case we prefix the command with respective variables for each peer.
 
@@ -787,9 +787,9 @@ CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypt
 
 We expect the similar output as we got for peer of Org1:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/20 - join channel peer2.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/20 - join channel peer2.png" width="100%" alt="review output of peer channel join command"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/20 - join channel peer2.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/20 - join channel peer2.png" width="100%" alt="review output of peer channel join command"/></a>
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/21 - join channel peer3.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/21 - join channel peer3.png" width="100%" alt="review output of peer channel join command"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/21 - join channel peer3.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/21 - join channel peer3.png" width="100%" alt="review output of peer channel join command"/></a>
 
 When you review the logs of the peers, you can see  the channel creation messages and the system chaincode being deployed as illustrated by the following example. Run the following command from a separate terminal:
 
@@ -797,7 +797,7 @@ When you review the logs of the peers, you can see  the channel creation message
 docker logs peer0.org1.acme.org
 ```
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/19 - join channel peer log end.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/19 - join channel peer log end.png" width="100%" alt="join channel log"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/19 - join channel peer log end.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/19 - join channel peer log end.png" width="100%" alt="join channel log"/></a>
 
 ### Update anchor peers
 
@@ -813,7 +813,7 @@ CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypt
 
 In the screenshot below, we can see example output of the first command:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/22 - update anchor peers.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/22 - update anchor peers.png" width="100%" alt="Update anchor peers"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/22 - update anchor peers.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/22 - update anchor peers.png" width="100%" alt="Update anchor peers"/></a>
 
 ## Install chaincode
 
@@ -829,7 +829,7 @@ peer chaincode install -n mycc -v 1.0 -p github.com/chaincode/chaincode_example0
 
 In this case, if the command succeed, you should see a response indicating a status of 200 and a payload of OK, as illustrated by the following example:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/25 - install chaincode.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/25 - install chaincode.png" width="100%" alt="Install chaincode"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/25 - install chaincode.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/25 - install chaincode.png" width="100%" alt="Install chaincode"/></a>
 
 > :bulb: **Note:** Interactions with our Hyperledger Fabric blockchain network are internally multi-step operations. It might take some time to execute the commands.
 
@@ -864,7 +864,7 @@ This command causes the following actions to occur:
 
 When the command completes, you should see the "exiting..." message for the CLI, as illustrated by the following example (note the initial values specified for `a` and `b` as a parameter of `peer chaincode instantiate` command):
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/28 - instantiate chaincode.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/28 - instantiate chaincode.png" width="100%" alt="Instantiate chaincode"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/28 - instantiate chaincode.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/28 - instantiate chaincode.png" width="100%" alt="Instantiate chaincode"/></a>
 
 ## Execute tutorial scenario
 
@@ -882,7 +882,7 @@ peer chaincode query -C $CHANNEL_NAME -n mycc -c '{"Args":["query","a"]}'
 
 As expected, the value of 100 is being returned:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/29 - initial query.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/29 - initial query.png" width="100%" alt="Initial query"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/29 - initial query.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/29 - initial query.png" width="100%" alt="Initial query"/></a>
 
 ### Invoke chaincode
 
@@ -896,7 +896,7 @@ peer chaincode invoke -o orderer.acme.com:7050  --tls --cafile /opt/gopath/src/g
 
 As this command completes, you should see response message indicating `status:200` and `message:OK`:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/30 - chaincode invocation.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/30 - chaincode invocation.png" width="100%" alt="Invoke chaincode"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/30 - chaincode invocation.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/30 - chaincode invocation.png" width="100%" alt="Invoke chaincode"/></a>
 
 We will continue with chaincode invocation from peer0 of Org2 and Org3:
 
@@ -920,7 +920,7 @@ peer chaincode query -C $CHANNEL_NAME -n mycc -c '{"Args":["query","a"]}'
 
 As shown in the following screenshot, the value of `a` is 70 as expected:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/33 - final query.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/33 - final query.png" width="100%" alt="Query chaincode"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/33 - final query.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/33 - final query.png" width="100%" alt="Query chaincode"/></a>
 
 And let's query for `b`:
 
@@ -930,7 +930,7 @@ peer chaincode query -C $CHANNEL_NAME -n mycc -c '{"Args":["query","b"]}'
 
 Again, the result meets our expectation - value of `b` is 230:
 
-<a href="https://github.com/CATechnologies/blockchain/wiki/images/34 - final query2.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain/wiki/images/34 - final query2.png" width="100%" alt="Query chaincode"/></a>
+<a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/34 - final query2.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/34 - final query2.png" width="100%" alt="Query chaincode"/></a>
 
 # Summary
 
