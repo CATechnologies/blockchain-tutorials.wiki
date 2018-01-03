@@ -719,9 +719,9 @@ After running `docker-compose` and `docker ps` you can expect output similar to 
 
 <a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/12 - compose.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/12 - compose.png" width="100%" alt="docker-compose output"/></a>
 
-At any time, you can use the `docker logs <container ID|Name>` to view the logs.
+> :bulb: **Note:** At any time, you can use the `docker logs <container ID|Name>` to view the logs.
 
-You can stop the containers using the `docker rm -f $(docker ps -aq)` command.
+> :bulb: **Note:** You can shut down the containers (i.e. the whole Hyperledger Fabric blockchain network) using the `docker rm -f $(docker ps -aq)` command. The other option is to use `./byfn.sh -m down` command which removes the previously created crypto artifacts as well.
 
 As a verification, you should review the logs of the orderer to verify that it started properly. You should see no errors in the log, and the final message should indicate that it is ready to serve requests:
 
