@@ -801,7 +801,7 @@ We expect the similar output as we got for peer of Org1:
 When you review the logs of the peers, you can see  the channel creation messages and the system chaincode being deployed as illustrated by the following example. Run the following command from a separate terminal:
 
 ```
-docker logs peer0.org1.acme.org
+docker logs peer0.org1.acme.com
 ```
 
 <a href="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/19 - join channel peer log end.png" target="_blank"><img src="https://github.com/CATechnologies/blockchain-tutorials/wiki/images/19 - join channel peer log end.png" width="100%" alt="join channel log"/></a>
