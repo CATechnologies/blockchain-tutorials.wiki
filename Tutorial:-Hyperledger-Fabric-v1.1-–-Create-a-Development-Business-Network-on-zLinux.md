@@ -164,6 +164,10 @@ As a next step, we are going to download and install Hyperledger Fabric binaries
 
 Execute the following command to download Hyperledger Fabric binaries and Docker images:
 ```
+curl -sSL https://goo.gl/6wtTN5 | bash
+```
+> :bulb: **Note:** The link above is pointing to Fabric v1.2 assets. The original link to v.1.1 assets (see below) is no longer working.
+```
 curl -sSL https://goo.gl/fMh2s3 | bash
 ```
 
